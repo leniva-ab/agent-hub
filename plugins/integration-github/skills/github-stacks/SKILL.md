@@ -1,6 +1,6 @@
 ---
 name: github-stacks
-description: Use when the git host is GitHub and work is delivered as stacked PRs with gh stack: one worktree and one stack per task, agent-safe commands, exit codes.
+description: "Use when the git host is GitHub and work is delivered as stacked PRs with gh stack: one worktree and one stack per task, agent-safe commands, exit codes."
 ---
 
 # GitHub worktrees and stacked PRs

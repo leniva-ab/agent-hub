@@ -1,6 +1,6 @@
 ---
 name: review-dependencies
-description: Contract for the dependencies reviewer in the review pipeline: what to look for in a diff. Preloaded by agent review-dependencies.
+description: "Use when reviewing a diff for dependencies in the review pipeline: what to look for. Preloaded by agent review-dependencies."
 ---
 
 # Category: dependencies

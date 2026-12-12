@@ -1,6 +1,6 @@
 ---
 name: verification
-description: Use when proving that work is done: acceptance-criteria traceability, 100% diff coverage, mutation check, e2e runs, and the evidence JSON. Run by an independent verifier agent, never by the implementer.
+description: "Use when proving that work is done: acceptance-criteria traceability, 100% diff coverage, mutation check, e2e runs, and the evidence JSON. Run by an independent verifier agent, never by the implementer."
 ---
 
 # Verification

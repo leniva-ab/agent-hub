@@ -1,6 +1,6 @@
 ---
 name: review-tests
-description: Contract for the tests reviewer in the review pipeline: what to look for in a diff. Preloaded by agent review-tests.
+description: "Use when reviewing a diff for tests in the review pipeline: what to look for. Preloaded by agent review-tests."
 ---
 
 # Category: tests

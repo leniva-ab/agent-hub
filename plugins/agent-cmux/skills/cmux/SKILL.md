@@ -1,6 +1,6 @@
 ---
 name: cmux
-description: Use only inside cmux (CMUX_WORKSPACE_ID is set): targeting panes explicitly, the socket, browser panes and logins, session restore.
+description: "Use only inside cmux (CMUX_WORKSPACE_ID is set): targeting panes explicitly, the socket, browser panes and logins, session restore."
 ---
 
 # cmux (macOS)

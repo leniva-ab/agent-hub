@@ -1,6 +1,6 @@
 ---
 name: review-common
-description: Shared rules and finding format for every category reviewer in the review pipeline. Preloaded by the reviewer agents.
+description: "Use when reviewing a diff as a category reviewer in the review pipeline: shared rules and the finding format. Preloaded by the reviewer agents."
 ---
 
 # Shared reviewer rules

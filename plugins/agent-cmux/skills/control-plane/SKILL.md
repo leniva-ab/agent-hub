@@ -1,6 +1,6 @@
 ---
 name: control-plane
-description: Use when several agent runs or projects are active: run identity, state files, one workspace per run, status vocabulary and colours, the overview table, and limits that keep it followable.
+description: "Use when several agent runs or projects are active: run identity, state files, one workspace per run, status vocabulary and colours, the overview table, and limits that keep it followable."
 ---
 
 # Control plane: many projects, many agents, one place to look

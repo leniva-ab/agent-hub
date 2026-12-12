@@ -1,6 +1,6 @@
 ---
 name: review-spec
-description: Contract for the spec reviewer in the review pipeline: what to look for in a diff. Preloaded by agent review-spec.
+description: "Use when reviewing a diff for spec in the review pipeline: what to look for. Preloaded by agent review-spec."
 ---
 
 # Category: spec
