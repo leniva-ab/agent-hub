@@ -221,3 +221,7 @@ __marimo__/
 
 # plugin eval output
 plugins/*/evals/results/
+
+# eval tooling
+.bin/
+logs/

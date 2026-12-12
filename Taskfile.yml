@@ -1,0 +1,86 @@
+version: "3"
+
+vars:
+  SKILL: '{{.SKILL | default "*"}}'
+  AGENT: '{{.AGENT | default "claude --permission-mode acceptEdits -p"}}'
+  JUDGE: '{{.JUDGE | default "bedrock/us.anthropic.claude-sonnet-4-6"}}'
+  EPOCHS: '{{.EPOCHS | default "3"}}'
+  CI_ANNOTATIONS: '{{if eq .GITHUB_ACTIONS "true"}}--emit-annotations{{end}}'
+
+env:
+  PYTHONPATH: "{{.ROOT_DIR}}/tools"
+
+tasks:
+  setup:
+    desc: Create the venv for .python-version and install hash-locked wheels
+    sources:
+      - .python-version
+      - requirements.lock
+    generates:
+      - .venv/.installed
+    cmds:
+      - uv python install
+      - uv venv --allow-existing .venv
+      - uv pip install --python .venv/bin/python --require-hashes -r requirements.lock
+      - touch .venv/.installed
+
+  lint:
+    desc: Static checks, no agent or model needed
+    deps: [setup]
+    cmds:
+      - .venv/bin/python -m agent_evals.static_gate
+      - .bin/skill-validator check --strict --allow-dirs=evals,agents {{.CI_ANNOTATIONS}} ./skills
+      # Claude plugin manifests are covered by `claude plugin validate`, not by this check.
+      - .venv/bin/skillscheck ./skills --agents codex,copilot --strict
+
+  test:
+    desc: Unit tests for the eval harness
+    deps: [setup]
+    cmds:
+      - .venv/bin/pytest -q -p no:cacheprovider tools/tests
+
+  eval:red:
+    desc: RED phase, evals must fail without the skill mounted
+    deps: [setup]
+    env:
+      EVAL_SKILL: "{{.SKILL}}"
+      EVAL_AGENT_CMD: "{{.AGENT}}"
+      EVAL_JUDGE_MODEL: "{{.JUDGE}}"
+      EVAL_EPOCHS: '{{.RED_EPOCHS | default "5"}}'
+    cmds:
+      - .venv/bin/python -m agent_evals.gate --phase red
+
+  eval:green:
+    desc: GREEN phase, evals must pass with the skill mounted
+    deps: [setup]
+    env:
+      EVAL_SKILL: "{{.SKILL}}"
+      EVAL_AGENT_CMD: "{{.AGENT}}"
+      EVAL_JUDGE_MODEL: "{{.JUDGE}}"
+      EVAL_EPOCHS: "{{.EPOCHS}}"
+    cmds:
+      - .venv/bin/python -m agent_evals.gate --phase green
+
+  eval:compose:
+    desc: Integration check with vendor/superpowers mounted alongside the skill
+    deps: [setup]
+    env:
+      EVAL_SKILL: "{{.SKILL}}"
+      EVAL_AGENT_CMD: "{{.AGENT}}"
+      EVAL_JUDGE_MODEL: "{{.JUDGE}}"
+      EVAL_EPOCHS: "{{.EPOCHS}}"
+    cmds:
+      - .venv/bin/python -m agent_evals.gate --phase compose
+
+  lock:
+    desc: Regenerate tools/go.sum and requirements.lock
+    cmds:
+      - go -C tools mod tidy
+      - uv pip compile --python-version "$(cat .python-version)" --generate-hashes requirements.in -o requirements.lock
+
+  ci:
+    desc: Lint, unit tests, then evals
+    cmds:
+      - task: lint
+      - task: test
+      - task: eval:green

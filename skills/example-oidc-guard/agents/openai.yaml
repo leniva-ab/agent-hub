@@ -1,0 +1,3 @@
+interface:
+  display_name: "OIDC Federation Guard"
+  short_description: "Enforce short-lived OIDC tokens instead of static cloud keys"

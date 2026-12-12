@@ -1,0 +1,43 @@
+name: Verify & Lint Skills
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - ".claude-plugin/**"
+      - ".kiro/**"
+      - "tools/**"
+      - "requirements.lock"
+      - "requirements.in"
+      - ".python-version"
+      - ".github/workflows/verify-and-eval.yml"
+      - "Taskfile.yml"
+      - "task"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: tools/go.mod
+          cache-dependency-path: tools/go.sum
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: auto
+          require-checksums: true
+          version: "0.13.14"
+          checksum: 7102a7a85acbd33cd847451ead0b1e955ce28029e17ddb6bcc2bbc35f8fa2595
+
+      - name: Lint skills and test the eval harness
+        run: |
+          ./task lint
+          ./task test

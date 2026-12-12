@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lint agent skills on save",
+      "trigger": "PostFileSave",
+      "matcher": "skills/.*/(SKILL\\.md|openai\\.yaml|plugin\\.json)$",
+      "action": {
+        "type": "command",
+        "command": "./task lint"
+      }
+    }
+  ]
+}

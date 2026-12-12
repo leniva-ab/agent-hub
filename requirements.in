@@ -1,0 +1,7 @@
+aioboto3==7.0.0
+click
+inspect-ai==0.3.297
+loguru
+pytest==9.2.0
+pyyaml
+skillscheck==0.9.7
