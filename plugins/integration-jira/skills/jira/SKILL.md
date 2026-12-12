@@ -1,6 +1,6 @@
 ---
 name: jira
-description: Use when the tracker is Jira: discover issue types, fields, team and workflow before creating or moving tickets, ticket templates, and Atlassian MCP v2 setup.
+description: "Use when the tracker is Jira: discover issue types, fields, team and workflow before creating or moving tickets, ticket templates, and Atlassian MCP v2 setup."
 ---
 
 # Jira adapter

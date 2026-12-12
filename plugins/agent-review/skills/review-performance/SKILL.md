@@ -1,6 +1,6 @@
 ---
 name: review-performance
-description: Contract for the performance reviewer in the review pipeline: what to look for in a diff. Preloaded by agent review-performance.
+description: "Use when reviewing a diff for performance in the review pipeline: what to look for. Preloaded by agent review-performance."
 ---
 
 # Category: performance

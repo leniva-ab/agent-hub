@@ -1,6 +1,6 @@
 ---
 name: review-operability
-description: Contract for the operability reviewer in the review pipeline: what to look for in a diff. Preloaded by agent review-operability.
+description: "Use when reviewing a diff for operability in the review pipeline: what to look for. Preloaded by agent review-operability."
 ---
 
 # Category: operability

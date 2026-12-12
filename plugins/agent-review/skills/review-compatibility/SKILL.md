@@ -1,6 +1,6 @@
 ---
 name: review-compatibility
-description: Contract for the compatibility reviewer in the review pipeline: what to look for in a diff. Preloaded by agent review-compatibility.
+description: "Use when reviewing a diff for compatibility in the review pipeline: what to look for. Preloaded by agent review-compatibility."
 ---
 
 # Category: compatibility

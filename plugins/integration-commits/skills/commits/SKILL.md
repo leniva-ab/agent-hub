@@ -1,6 +1,6 @@
 ---
 name: commits
-description: Use when writing a commit message or PR title in a repo that enforces Conventional Commits and commitlint: format, 100-character limit, footer rules, lint commands.
+description: "Use when writing a commit message or PR title in a repo that enforces Conventional Commits and commitlint: format, 100-character limit, footer rules, lint commands."
 ---
 
 # Commits and PR titles

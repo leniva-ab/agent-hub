@@ -1,6 +1,6 @@
 ---
 name: review-pipeline
-description: Use when asked to review a PR, branch or diff with the multi-agent pipeline: intake, parallel category reviewers, validator evidence loop, deduper, summarizer, human approval, posting.
+description: "Use when asked to review a PR, branch or diff with the multi-agent pipeline: intake, parallel category reviewers, validator evidence loop, deduper, summarizer, human approval, posting."
 ---
 
 # Review pipeline

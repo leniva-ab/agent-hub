@@ -1,6 +1,6 @@
 ---
 name: review-security
-description: Contract for the security reviewer in the review pipeline: what to look for in a diff. Preloaded by agent review-security.
+description: "Use when reviewing a diff for security in the review pipeline: what to look for. Preloaded by agent review-security."
 ---
 
 # Category: security

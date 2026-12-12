@@ -1,6 +1,6 @@
 ---
 name: review-correctness
-description: Contract for the correctness reviewer in the review pipeline: what to look for in a diff. Preloaded by agent review-correctness.
+description: "Use when reviewing a diff for correctness in the review pipeline: what to look for. Preloaded by agent review-correctness."
 ---
 
 # Category: correctness
