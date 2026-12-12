@@ -40,3 +40,16 @@ All cases load. They have not been run: the environment they were written in had
 ## CI
 
 Not wired. A CI job needs `ANTHROPIC_API_KEY` as a secret and a cost ceiling. The command to use is in the [plugin evals docs](https://code.claude.com/docs/en/plugin-evals.md#run-evals-in-ci). Pin `--model` and `--judge-model` so a model rollout is not mistaken for a plugin regression.
+
+## Skill evals in `skills/`
+
+These run locally, not in CI, and need no API keys. The agent (Claude Code) and the judge both use Amazon Bedrock with temporary AWS credentials:
+
+```
+aws sso login --profile <profile>
+export AWS_PROFILE=<profile> AWS_REGION=us-east-1
+eval "$(aws configure export-credentials --format env)"
+./task eval:green SKILL=example-oidc-guard
+```
+
+The agent can read these credentials, so use a role that may only invoke Bedrock models.
