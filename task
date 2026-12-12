@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Build the Go tools pinned in tools/go.mod into .bin/, then run Task.
+set -euo pipefail
+root="$(cd "$(dirname "$0")" && pwd)"
+GOBIN="$root/.bin" go -C "$root/tools" install tool
+exec "$root/.bin/task" --dir "$root" "$@"
